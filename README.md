@@ -76,6 +76,29 @@ Cada app segue a estrutura padrão do Django: `models.py`, `views.py`, `urls.py`
 python manage.py test
 ```
 
+## Deploy na Vercel
+
+A aplicação está publicada em <https://webhugo-atividade.vercel.app>.
+
+O deploy usa o runtime `@vercel/python` com a aplicação WSGI em `escola/wsgi.py` (configuração em `vercel.json`). Durante o build, as migrações são aplicadas automaticamente (`python manage.py migrate`).
+
+Variáveis de ambiente configuráveis no projeto da Vercel:
+
+| Variável | Padrão | Descrição |
+| --- | --- | --- |
+| `SECRET_KEY` | chave de desenvolvimento | Chave secreta do Django |
+| `DEBUG` | `True` | Use `False` em produção |
+| `ALLOWED_HOSTS` | `localhost,127.0.0.1` | Hosts extras separados por vírgula (os domínios `*.vercel.app` já são aceitos) |
+| `CSRF_TRUSTED_ORIGINS` | vazio | Origens extras para CSRF |
+
+> **Atenção:** o sistema de arquivos das Vercel Functions é efêmero e somente leitura (exceto `/tmp`). Com **SQLite**, os dados inseridos em produção **não persistem** entre execuções. Para uso real, configure um banco gerenciado (Postgres/Neon) e ajuste `DATABASES`.
+
+### Publicar uma nova versão
+
+```bash
+npx vercel@latest deploy --prod
+```
+
 ## Observações
 
 - O projeto usa **SQLite** por padrão. O arquivo `db.sqlite3` não é versionado — ele é criado ao rodar `migrate`.
