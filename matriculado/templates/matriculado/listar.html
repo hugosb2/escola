@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block titulo %}Lista de Matrículas{% endblock %}
+{% block conteudo %}
+<h2>Lista de Matrículas</h2>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Número</th>
+        <th>Aluno</th>
+        <th>Disciplina</th>
+        <th>Curso</th>
+        <th>Data</th>
+        <th>Situação</th>
+        <th>Ações</th>
+    </tr>
+    {% for matricula in matriculas %}
+    <tr>
+        <td>{{ matricula.numero }}</td>
+        <td>{{ matricula.aluno.nome }}</td>
+        <td>{{ matricula.disciplina.nome }}</td>
+        <td>{{ matricula.curso }}</td>
+        <td>{{ matricula.data_matricula }}</td>
+        <td>{{ matricula.situacao }}</td>
+        <td>
+            <a href="{% url 'editar_matricula' matricula.id %}">Editar</a>
+            <a href="{% url 'excluir_matricula' matricula.id %}">Excluir</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">Nenhuma matrícula cadastrada.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

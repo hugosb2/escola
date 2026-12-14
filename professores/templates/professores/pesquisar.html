@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block titulo %}Pesquisar Professores{% endblock %}
+{% block conteudo %}
+<h2>Pesquisar Professores</h2>
+<form method="GET">
+    <input type="text" name="nome" placeholder="Digite o nome do professor">
+    <button type="submit">Pesquisar</button>
+</form>
+<h3>Resultado da pesquisa</h3>
+<table border="1" cellpadding="10">
+    <tr><th>SIAPE</th><th>Nome</th><th>E-mail</th><th>Disciplina</th></tr>
+    {% for professor in professores %}
+    <tr>
+        <td>{{ professor.siape }}</td>
+        <td>{{ professor.nome }}</td>
+        <td>{{ professor.email }}</td>
+        <td>{{ professor.disciplina }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">Nenhum professor encontrado.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

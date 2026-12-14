@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block titulo %}Editar Aluno{% endblock %}
+{% block conteudo %}
+<h2>Editar Aluno</h2>
+<form method="POST">
+    {% csrf_token %}
+    <label>Nome:</label>
+    <input type="text" name="nome" value="{{ aluno.nome }}" required><br><br>
+    <label>Matrícula:</label>
+    <input type="text" name="matricula" value="{{ aluno.matricula }}" required><br><br>
+    <label>Idade:</label>
+    <input type="number" name="idade" value="{{ aluno.idade }}" required><br><br>
+    <label>E-mail:</label>
+    <input type="email" name="email" value="{{ aluno.email }}" required><br><br>
+    <label>Telefone:</label>
+    <input type="text" name="telefone" value="{{ aluno.telefone }}" required><br><br>
+    <label>Endereço:</label>
+    <input type="text" name="endereco" value="{{ aluno.endereco }}" required><br><br>
+    <button type="submit">Editar</button>
+</form>
+{% endblock %}

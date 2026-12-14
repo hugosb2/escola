@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block titulo %}Excluir Disciplina{% endblock %}
+{% block conteudo %}
+<h2>Excluir Disciplina</h2>
+<p>Tem certeza que deseja excluir a disciplina <strong>{{ disciplina.nome }}</strong>?</p>
+<p>Código: <strong>{{ disciplina.codigo }}</strong></p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Excluir</button>
+    <a href="{% url 'listar_disciplinas' %}">Cancelar</a>
+</form>
+{% endblock %}

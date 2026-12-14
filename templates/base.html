@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Sistema Acadêmico{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #333; }
+        header { background: #205c35; color: white; padding: 20px; text-align: center; }
+        nav { background: #163d24; padding: 15px; text-align: center; }
+        nav a { color: white; text-decoration: none; margin: 8px; display: inline-block; }
+        nav a:hover { text-decoration: underline; }
+        main { background: white; margin: 30px auto; padding: 25px; width: 85%; min-height: 350px; border-radius: 8px; box-sizing: border-box; }
+        footer { background: #205c35; color: white; text-align: center; padding: 15px; }
+
+        form { margin-bottom: 20px; }
+        input, select {
+            padding: 8px;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button, main a {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 4px;
+            background: #205c35;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        button:hover, main a:hover { background: #163d24; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th { background: #205c35; color: white; }
+        tr:nth-child(even) { background: #f7f7f7; }
+        td a { margin-right: 5px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header><h1>Sistema Acadêmico</h1><p>Gerenciamento de Alunos e Professores</p></header>
+    <nav>
+        <a href="/">Início</a>
+        <a href="/alunos/cadastrar/">Cadastrar Aluno</a>
+        <a href="/alunos/pesquisar/">Pesquisar Alunos</a>
+        <a href="/alunos/listar/">Listar Alunos</a>
+        <a href="/professores/cadastrar/">Cadastrar Professores</a>
+        <a href="/professores/pesquisar/">Pesquisar Professores</a>
+        <a href="/professores/listar/">Listar Professores</a>
+        <a href="/livros/cadastrar/">Cadastrar Livros</a>
+        <a href="/livros/pesquisar/">Pesquisar Livros</a>
+        <a href="/livros/listar/">Listar Livros</a>
+        <a href="/disciplinas/cadastrar/">Cadastrar Disciplinas</a>
+        <a href="/disciplinas/pesquisar/">Pesquisar Disciplinas</a>
+        <a href="/disciplinas/listar/">Listar Disciplinas</a>
+        <a href="/matriculado/cadastrar/">Matricular</a>
+        <a href="/matriculado/listar/">Listar Matrículas</a>
+        <a href="/matriculado/pesquisar/">Pesquisar Matrículas</a>
+    </nav>
+    <main>
+        {% block conteudo %}
+        <h2>Bem-vindo ao Sistema Acadêmico</h2>
+        <p>Selecione uma opção no menu de navegação.</p>
+        {% endblock %}
+    </main>
+    <footer><p>IF Baiano - Sistema Acadêmico</p></footer>
+</body>
+</html>

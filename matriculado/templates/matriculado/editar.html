@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block titulo %}Editar Matrícula{% endblock %}
+{% block conteudo %}
+<h2>Editar Matrícula</h2>
+<form method="POST">
+    {% csrf_token %}
+    <label>Aluno:</label>
+    <select name="aluno_id" required>
+        <option value="">Selecione um aluno</option>
+        {% for aluno in alunos %}
+            <option value="{{ aluno.matricula }}" {% if aluno.matricula == matricula.aluno_id %}selected{% endif %}>{{ aluno.nome }}</option>
+        {% endfor %}
+    </select><br><br>
+    <label>Disciplina:</label>
+    <select name="disciplina_id" required>
+        <option value="">Selecione uma disciplina</option>
+        {% for disciplina in disciplinas %}
+            <option value="{{ disciplina.codigo }}" {% if disciplina.codigo == matricula.disciplina_id %}selected{% endif %}>{{ disciplina.nome }}</option>
+        {% endfor %}
+    </select><br><br>
+    <label>Número da matrícula:</label>
+    <input type="text" name="numero" value="{{ matricula.numero }}" required><br><br>
+    <label>Curso:</label>
+    <input type="text" name="curso" value="{{ matricula.curso }}" required><br><br>
+    <label>Situação:</label>
+    <select name="situacao">
+        <option value="Ativa" {% if matricula.situacao == 'Ativa' %}selected{% endif %}>Ativa</option>
+        <option value="Trancada" {% if matricula.situacao == 'Trancada' %}selected{% endif %}>Trancada</option>
+        <option value="Cancelada" {% if matricula.situacao == 'Cancelada' %}selected{% endif %}>Cancelada</option>
+    </select><br><br>
+    <button type="submit">Editar</button>
+</form>
+{% endblock %}

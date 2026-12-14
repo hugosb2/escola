@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block titulo %}Excluir Professor{% endblock %}
+{% block conteudo %}
+<h2>Excluir Professor</h2>
+<p>Tem certeza que deseja excluir o professor <strong>{{ professor.nome }}</strong>?</p>
+<p>SIAPE: <strong>{{ professor.siape }}</strong></p>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Excluir</button>
+    <a href="{% url 'listar_professores' %}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block titulo %}Cadastro de Disciplinas{% endblock %}
+{% block conteudo %}
+<h2>Cadastrar Disciplina</h2>
+{% if cadastrado %}
+<p>Disciplina cadastrada com sucesso.</p>
+{% endif %}
+<form method="POST">
+    {% csrf_token %}
+    <label>Código:</label>
+    <input type="text" name="codigo" required><br><br>
+    <label>Nome:</label>
+    <input type="text" name="nome" required><br><br>
+    <button type="submit">Cadastrar</button>
+</form>
+{% endblock %}
