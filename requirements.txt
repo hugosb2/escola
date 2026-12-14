@@ -2,3 +2,6 @@ Django==6.1.4
 asgiref==3.13.0
 sqlparse==0.6.1
 tzdata==2026.6
+dj-database-url==3.1.2
+# `[binary]` traz o libpq empacotado: o build da Vercel nao tem libpq do sistema.
+psycopg[binary]==3.3.10

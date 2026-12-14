@@ -2,7 +2,6 @@ from django.shortcuts import get_object_or_404, redirect, render
 from .models import Aluno
 
 
-# Create your views here.
 def cadastrar(request):
     if request.method == 'POST':
         nome = request.POST['nome']
