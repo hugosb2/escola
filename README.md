@@ -78,7 +78,7 @@ python manage.py test
 
 ## Deploy na Vercel
 
-A aplicação está publicada em <https://webhugo-atividade.vercel.app>.
+A aplicação está publicada em <https://webhugo-three.vercel.app>.
 
 O deploy usa o runtime `@vercel/python` com a aplicação WSGI em `escola/wsgi.py` (configuração em `vercel.json`). Durante o build, as migrações são aplicadas automaticamente (`python manage.py migrate`).
 
@@ -87,9 +87,9 @@ Variáveis de ambiente configuráveis no projeto da Vercel:
 | Variável | Padrão | Descrição |
 | --- | --- | --- |
 | `SECRET_KEY` | chave de desenvolvimento | Chave secreta do Django |
-| `DEBUG` | `True` | Use `False` em produção |
-| `ALLOWED_HOSTS` | `localhost,127.0.0.1` | Hosts extras separados por vírgula (os domínios `*.vercel.app` já são aceitos) |
-| `CSRF_TRUSTED_ORIGINS` | vazio | Origens extras para CSRF |
+| `DEBUG` | `True` local / `False` na Vercel | Use `False` em produção |
+| `ALLOWED_HOSTS` | `localhost,127.0.0.1` | Hosts extras separados por vírgula (na Vercel, `*.vercel.app` já é aceito) |
+| `CSRF_TRUSTED_ORIGINS` | vazio | Origens extras para CSRF (na Vercel, `https://*.vercel.app` já é aceito) |
 
 > **Atenção:** o sistema de arquivos das Vercel Functions é efêmero e somente leitura (exceto `/tmp`). Com **SQLite**, os dados inseridos em produção **não persistem** entre execuções. Para uso real, configure um banco gerenciado (Postgres/Neon) e ajuste `DATABASES`.
 

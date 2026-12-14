@@ -142,6 +142,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Diretório de destino do collectstatic (usado no deploy, ex.: Vercel).
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
